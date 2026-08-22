@@ -32,7 +32,7 @@ function MetricCard({ doc }: { doc: MetricDoc }) {
 }
 
 export function MethodologySection() {
-  const { bulk, capability } = useData();
+  const { bulk, capability, dataSource, demoGeneratedAt } = useData();
   const yearFirst = bulk?.years[0] ?? 2001;
   const yearLast = bulk?.years[bulk.years.length - 1] ?? 2025;
   const capYears = capability['US']?.years;
@@ -105,7 +105,10 @@ export function MethodologySection() {
         {docs.map((doc) => <MetricCard key={doc.title} doc={doc} />)}
       </div>
       <p className="caption" style={{ marginTop: 20 }}>
-        All figures are fetched live from <code>api.eia.gov/v2</code> when you load this page — nothing here is a bundled snapshot. See the routes named above for the exact EIA API queries.
+        {dataSource === 'demo'
+          ? <>You're viewing the demo dataset — every figure above still traces to a real EIA API call, pre-fetched at build time{demoGeneratedAt ? ` (${new Date(demoGeneratedAt).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' })})` : ''} so no API key is exposed to visitors. Switch to "use your own key" in the top nav to fetch these same routes live from your browser instead.</>
+          : <>All figures are being fetched live from <code>api.eia.gov/v2</code> in your browser right now, using your own API key.</>}
+        {' '}See the routes named above for the exact EIA API queries.
       </p>
     </section>
   );

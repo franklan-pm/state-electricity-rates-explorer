@@ -1,9 +1,12 @@
 # Where each metric comes from (EIA API v2)
 
-This app fetches live from `api.eia.gov/v2` client-side (see `src/lib/eiaData.ts`
-for the fetch/shape logic). No backend, no bundled snapshot — everything below
-is pulled fresh (and cached in `localStorage` for 24h) using the viewer's own
-API key.
+Every number below traces back to `api.eia.gov/v2` (see `src/lib/eiaData.ts`
+for the fetch/shape logic) — there's no synthetic or illustrative data left
+anywhere in the app. That's true whether you're looking at the published demo
+(a static dataset pre-fetched from these same routes at build time — see the
+main `README.md`'s "Two ways this app gets its data") or live mode, where the
+app calls these routes directly from your browser with your own key and
+caches the results in `localStorage` for 24h.
 
 ## Metrics the handoff README flagged as "illustrative placeholder"
 
