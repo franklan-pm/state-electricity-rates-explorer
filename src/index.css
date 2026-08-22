@@ -1,0 +1,59 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  /* Fixed functional color roles (OKLCH) — do not use decoratively */
+  --c-elec: oklch(54% 0.17 258);          /* electricity: price/rate lines, bars */
+  --c-gas: oklch(70% 0.15 55);            /* natural gas: price lines, bars */
+  --c-us: oklch(60% 0.006 260);           /* US average / neutral dashed */
+
+  --c-primary: oklch(58% 0.12 72);        /* primary selected state, solid */
+  --c-primary-hover: oklch(48% 0.12 72);
+  --c-primary-soft: oklch(94% 0.03 72);
+  --c-primary-label: oklch(42% 0.1 72);
+  --c-primary-ring: oklch(40% 0.13 68);
+
+  --c-stateB: oklch(60% 0.14 148);        /* comparison state B, section 5 only */
+
+  --c-coal: oklch(45% 0.01 260);
+  --c-nuclear: oklch(58% 0.09 290);
+  --c-wind: oklch(58% 0.15 165);
+  --c-solar: oklch(80% 0.15 95);           /* yellow — distinct from gas's amber (55) and primary's ochre (72) */
+  --c-hydro: oklch(62% 0.15 230);          /* blue — distinct hue from electricity's oklch(54% 0.17 258), which stays reserved for its own meaning */
+  --c-other-renew: oklch(90% 0.05 165);
+
+  --c-bg: oklch(98% 0.004 95);
+  --c-card: oklch(99.5% 0.002 95);
+  --c-card-border: oklch(90% 0.006 95);
+  --c-chrome: oklch(96% 0.004 95);
+
+  --c-ink: oklch(20% 0.01 260);
+  --c-ink-muted-1: oklch(52% 0.012 260);
+  --c-ink-muted-2: oklch(56% 0.012 260);
+  --c-ink-muted-3: oklch(60% 0.012 260);
+  --c-ink-soft: oklch(30% 0.012 260);
+  --c-ink-nav: oklch(40% 0.012 260);
+
+  --shadow-map-card: 0 1px 2px rgba(20,20,30,.04), 0 12px 32px rgba(20,20,30,.03);
+}
+
+* { box-sizing: border-box; }
+
+html, body, #root { height: 100%; }
+
+body {
+  margin: 0;
+  background: var(--c-bg);
+  color: var(--c-ink);
+  font-family: 'Inter', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--c-primary); text-decoration: none; }
+a:hover { color: var(--c-primary-hover); }
+::selection { background: var(--c-primary-soft); }
+
+button, select, input { font-family: inherit; }
+
+svg text { font-family: 'Inter', sans-serif; }
+
+.tabular-nums { font-variant-numeric: tabular-nums; }
