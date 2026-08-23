@@ -31,9 +31,12 @@ where a genuine EIA data-availability limit remains (customer counts pre-2016).
   chosen dynamically per state (`billYearByState`) as the most recent year with
   complete data on both sides, rather than a hardcoded "2024".
 - **Map "renewable share" toggle**: `electricity/electric-power-operational-data`,
-  `generation` column, `fueltypeid` = `NG`/`COW`/`NUC`/`AOR`, latest available year
-  — this is generation-based (as in the original data package), distinct from the
-  capacity-based mix used in section 4.
+  `generation` column, `fueltypeid` = `NG`/`COW`/`NUC`/`AOR`/`HYC`, latest available
+  year — this is generation-based (as in the original data package), distinct from
+  the capacity-based mix used in section 4. **Fixed:** EIA's `AOR` ("all renewables")
+  code structurally excludes conventional hydro, so the renewable share is
+  `(AOR + HYC) ÷ ALL`, not `AOR ÷ ALL` — the original formula understated hydro-heavy
+  states badly (Washington showed ~10% instead of ~70%+).
 - **National gas price** (`US` line in section 6): the original `energy-data.js`
   snapshot had this hardcoded to `null` for all 25 years. It's now real, pulled the
   same way as every state (`natural-gas/pri/sum`, `duoarea=NUS`).

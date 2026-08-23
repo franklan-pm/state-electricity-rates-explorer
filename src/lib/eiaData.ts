@@ -78,7 +78,7 @@ export async function fetchBulkData(apiKey: string): Promise<BulkData> {
       {
         route: 'electricity/electric-power-operational-data',
         dataColumns: ['generation'],
-        facets: { location: STATE_CODES, sectorid: ['99'], fueltypeid: ['ALL', 'NG', 'COW', 'NUC', 'AOR'] },
+        facets: { location: STATE_CODES, sectorid: ['99'], fueltypeid: ['ALL', 'NG', 'COW', 'NUC', 'AOR', 'HYC'] },
         frequency: 'annual',
         start: String(CURRENT_YEAR - 3),
         end: String(CURRENT_YEAR),
@@ -176,8 +176,11 @@ export async function fetchBulkData(apiKey: string): Promise<BulkData> {
     const y = candidateYears.find((yr) => byYear[yr].ALL) ?? candidateYears[0];
     const f = y != null ? byYear[y] : undefined;
     const total = f?.ALL || 0;
+    // EIA's AOR ("all renewables") fuel-type code excludes conventional hydro — add HYC back in
+    // so "renewable share" here means the same thing a reader expects (and the same thing the
+    // capacity-based renewable share in the Generation section already means).
     genMix[code] = total
-      ? { gas: ((f!.NG || 0) / total) * 100, coal: ((f!.COW || 0) / total) * 100, nuclear: ((f!.NUC || 0) / total) * 100, renew: ((f!.AOR || 0) / total) * 100, year: y! }
+      ? { gas: ((f!.NG || 0) / total) * 100, coal: ((f!.COW || 0) / total) * 100, nuclear: ((f!.NUC || 0) / total) * 100, renew: (((f!.AOR || 0) + (f!.HYC || 0)) / total) * 100, year: y! }
       : { gas: 0, coal: 0, nuclear: 0, renew: 0, year: y ?? CURRENT_YEAR };
   }
 

@@ -67,10 +67,10 @@ export function MethodologySection() {
     },
     {
       title: 'Map — "Renewable share" toggle',
-      source: 'EIA electricity/electric-power-operational-data (Form EIA-923), generation in thousand MWh, fueltypeid = NG / COW (coal) / NUC / AOR (all renewables), sectorid = 99 (all sectors).',
-      calculation: 'Renewable share = AOR generation ÷ ALL generation × 100, using the most recent year each state has published (shown in the hover tooltip).',
+      source: 'EIA electricity/electric-power-operational-data (Form EIA-923), generation in thousand MWh, fueltypeid = NG / COW (coal) / NUC / AOR (all renewables) / HYC (conventional hydro), sectorid = 99 (all sectors).',
+      calculation: 'Renewable share = (AOR + HYC) generation ÷ ALL generation × 100, using the most recent year each state has published (shown in the hover tooltip).',
       caveats:
-        'This is a generation-based share (electricity actually produced) — a deliberately different metric from the capacity-based renewable share in the Generation section, which can read differently for the same state. Both are real EIA data; they answer different questions.',
+        `EIA's AOR ("all renewables") fuel-type code structurally excludes conventional hydro, so HYC is added back in explicitly — otherwise a hydro-heavy state like Washington would show ~10% instead of its real ~70%+ generation-based renewable share. This is still a generation-based share (electricity actually produced), a deliberately different metric from the capacity-based renewable share in the Generation section, which can read differently for the same state even with a consistent definition of "renewable." Both are real EIA data; they answer different questions.`,
     },
     {
       title: 'Natural gas price',
